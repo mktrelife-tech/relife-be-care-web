@@ -578,14 +578,18 @@
   }
 
   /* กล่องโปรเหนือตัวเลือกแพ็กในหน้าสินค้า */
-  function giftBox() {
+  function giftBox(slug) {
     const g = giftPromo();
     if (!g) return "";
+    const pics = (g.productImages && g.productImages[slug]) || [];
     return '<div style="background:#FFF1E6;border:1px solid #FFD6B5;border-radius:var(--r-md);padding:14px 16px;margin:0 0 14px;font-size:.9rem">' +
       "<b>🎁 " + esc(g.title) + "</b> <span style='color:var(--ink-soft);font-size:.82rem'>ถึง " + esc(g.endText) + "</span>" +
       '<ul style="list-style:none;padding:0;margin:8px 0">' + g.tiers.map((t) =>
         "<li style='display:flex;gap:10px;padding:3px 0'><b style='flex:none;min-width:64px;color:#D5281F'>฿" + baht(t.min) + "+</b><span>" + esc(t.gift) + "</span></li>").join("") + "</ul>" +
-      "<small style='color:var(--ink-soft)'>*" + esc(g.note) + '</small> <a class="art-link" href="' + esc(url(g.image)) + '" target="_blank" rel="noopener">ดูรูปโปร</a><div style="margin-top:8px">' + giftLine() + "</div></div>";
+      "<small style='color:var(--ink-soft)'>*" + esc(g.note) + '</small> <a class="art-link" href="' + esc(url(g.image)) + '" target="_blank" rel="noopener">ดูรูปโปร</a>' +
+      (pics.length ? '<div style="display:flex;gap:8px;overflow-x:auto;margin:10px 0 2px;padding-bottom:4px;scroll-snap-type:x mandatory">' + pics.map((src) =>
+        '<a href="' + esc(url(src)) + '" target="_blank" rel="noopener" style="flex:none;scroll-snap-align:start"><img src="' + esc(url(src)) + '" loading="lazy" alt="' + esc(g.title) + '" style="display:block;height:150px;width:auto;border-radius:10px"></a>').join("") + "</div><small style='color:var(--ink-soft);font-size:.78rem'>กดที่รูปเพื่อดูภาพใหญ่</small>" : "") +
+      '<div style="margin-top:8px">' + giftLine() + "</div></div>";
   }
   /* ข้อความของแถมในตะกร้า */
   function giftNote(amount) {

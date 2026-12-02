@@ -187,7 +187,34 @@
         "gift": "ปฏิทินโฮปฟูล ปี 2570 จำนวน 3 ฉบับ และอาหารเสริมโฮปฟูล 2 กล่อง"
       }
     ],
-    "note": "ของแถมมีจำนวนจำกัด และแถมสินค้าเดียวกับที่ซื้อได้ไม่เกิน 1 ชิ้นต่อบิล"
+    "note": "ของแถมมีจำนวนจำกัด และแถมสินค้าเดียวกับที่ซื้อได้ไม่เกิน 1 ชิ้นต่อบิล",
+    "productImagesNote": "รูปโปรรวมแพ็กหน้าละ 1 รูป (Beta Care ไม่มีรูปรวม ใช้รูป 4 กล่อง) — ห้ามใส่รูป \"เปิดโปรลับ\" 5–6 กล่อง",
+    "productImages": {
+      "beta-cal-pro-plus": [
+        "assets/img/promo/dec/beta-cal-pro-plus-0.jpg"
+      ],
+      "beta-care": [
+        "assets/img/promo/dec/beta-care-1.jpg"
+      ],
+      "beta-care-cream": [
+        "assets/img/promo/dec/beta-care-cream-0.jpg"
+      ],
+      "beta-life": [
+        "assets/img/promo/dec/beta-life-0.jpg"
+      ],
+      "beta-liv-pro-plus": [
+        "assets/img/promo/dec/beta-liv-pro-plus-0.jpg"
+      ],
+      "beta-oil": [
+        "assets/img/promo/dec/beta-oil-0.jpg"
+      ],
+      "betaherb": [
+        "assets/img/promo/dec/betaherb-0.jpg"
+      ],
+      "lab-farm": [
+        "assets/img/promo/dec/lab-farm-0.jpg"
+      ]
+    }
   },
   "trustVideo": "zRMFijv7tl8"
 }
