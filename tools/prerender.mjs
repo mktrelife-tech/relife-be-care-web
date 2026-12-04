@@ -254,21 +254,37 @@ function productLd(p) {
   const url = productUrl(p);
   const packs = (p.packs || []).slice().sort((a, b) => a.qty - b.qty);
   const prices = packs.map((k) => k.price);
-  const offers = packs.length ? {
-    "@type": "AggregateOffer",
-    priceCurrency: "THB",
-    lowPrice: Math.min(...prices),
-    highPrice: Math.max(...prices),
-    offerCount: packs.length,
-    offers: packs.map((k) => ({
-      "@type": "Offer",
-      name: `${p.name} ${k.qty} ${unitWord(p)}`,
-      price: k.price, priceCurrency: "THB",
-      availability: "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
-      url, seller: { "@id": DOMAIN + "/#org" }
-    }))
-  } : { "@type": "Offer", price: p.price, priceCurrency: "THB", availability: "https://schema.org/InStock", url };
+  /* Offer เดียว = ราคา 1 หน่วย (Google Merchant/Shopping ดึงราคานี้ไปแสดง — ถ้าใส่หลายแพ็ก Google เลือกแพ็กใหญ่ไปโชว์ผิด)
+     ราคาแพ็กอื่นอยู่ในตารางราคาในหน้าและ priceSentence แล้ว */
+  const base = packs[0] || { qty: 1, price: p.price };
+  const offers = {
+    "@type": "Offer",
+    name: `${p.name} ${base.qty} ${unitWord(p)}`,
+    price: base.price, priceCurrency: "THB",
+    availability: "https://schema.org/InStock",
+    itemCondition: "https://schema.org/NewCondition",
+    url, seller: { "@id": DOMAIN + "/#org" },
+    shippingDetails: {
+      "@type": "OfferShippingDetails",
+      shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "THB" },
+      shippingDestination: { "@type": "DefinedRegion", addressCountry: "TH" },
+      deliveryTime: {
+        "@type": "ShippingDeliveryTime",
+        handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+        transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 4, unitCode: "DAY" }
+      }
+    },
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: "TH",
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: 7,
+      returnMethod: "https://schema.org/ReturnByMail",
+      returnFees: "https://schema.org/ReturnShippingFees",
+      itemCondition: "https://schema.org/NewCondition"
+    }
+  };
+  void prices;
 
   const graph = [
     ORG,
@@ -277,7 +293,7 @@ function productLd(p) {
       "@id": url + "#product",
       name: p.name,
       alternateName: [p.nameTh, ...(p.searchNames || [])],
-      description: p.short || p.tagline,
+      description: p.schemaDesc || p.short || p.tagline, /* schemaDesc = คำอธิบายสำหรับ Google Shopping (ไม่มีชื่อโรค) */
       image: productImages(p).filter((im) => im.key !== "header").slice(0, 10).map((im) => ({
         "@type": "ImageObject", url: abs(im.src), contentUrl: abs(im.src), caption: im.alt
       })),
