@@ -553,5 +553,21 @@
   ],
   "scene": "a Thai man in his 50s at home checking a website on his smartphone while holding a plain ID card (no readable text), the product box on the table in front of him",
   "boxNote": "Keep the box's real proportions exactly as in the attached image. REAL SIZE: the box is about the size of a smartphone (roughly 12 cm wide, 9 cm tall) — scale it correctly next to people, hands, cups and plates; never oversized."
+ },
+ {
+  "slug": "beta-oil-customer-reviews",
+  "style": "oils",
+  "product": "beta-oil",
+  "boxNote": "Keep the box's real proportions exactly as in the attached image (do not stretch it or make it deeper). REAL SIZE: the BETA OIL box is about the size of a smartphone (roughly 12 cm wide, 9 cm tall, 2.5 cm deep) — held in the woman's hands at chest height, clearly smaller than her face, never oversized.",
+  "l1": "รีวิวเบต้าออยล์",
+  "l2": "จากผู้ใช้จริง",
+  "sub": "รูปลูกค้า แชทรีวิว ผลตรวจ และคลิปสัมภาษณ์",
+  "icons": [
+   "ลงพื้นที่ถึงบ้าน",
+   "แชทจากลูกค้า",
+   "ผลตรวจที่แชร์",
+   "คลิปสัมภาษณ์"
+  ],
+  "scene": "a cheerful Thai woman in her late 50s sitting on a sofa in her bright Thai home, smiling warmly and holding the product box with both hands, next to a young Thai female staff member in a plain navy polo shirt who is smiling and giving a thumbs-up, like a friendly home-visit photo"
  }
 ]
