@@ -65,16 +65,16 @@
       },
       "awards": [
         {
-          "title": "เหรียญทอง เวทีนวัตกรรมสิ่งประดิษฐ์ระดับโลก",
-          "detail": "Inventions Geneva · สวิตเซอร์แลนด์"
+          "title": "เหรียญทอง (Gold Medal)",
+          "detail": "งานแสดงนวัตกรรมและสิ่งประดิษฐ์นานาชาติ สหรัฐอเมริกา"
         },
         {
-          "title": "รางวัลนวัตกรรมนานาชาติ",
-          "detail": "Silicon Valley International Invention Festival · สหรัฐอเมริกา"
+          "title": "เหรียญเงิน (Silver Medal)",
+          "detail": "The 4th Silicon Valley International Inventions Festival (SVIIF) · สหรัฐอเมริกา"
         },
         {
-          "title": "งานวิจัยนวัตกรรมระดับนานาชาติ",
-          "detail": "สารสกัดเปปไทด์และน้ำมันจากรำข้าว"
+          "title": "เหรียญเงิน (Silver Medal) และรางวัลผลิตภัณฑ์ยอดเยี่ยม",
+          "detail": "The 48th International Exhibition of Inventions Geneva · สวิตเซอร์แลนด์"
         }
       ],
       "name": "BETA OIL",
@@ -596,12 +596,12 @@
       },
       "awards": [
         {
-          "title": "เหรียญทอง เวทีนวัตกรรมสิ่งประดิษฐ์ระดับโลก",
-          "detail": "Inventions Geneva · สวิตเซอร์แลนด์"
+          "title": "เหรียญทอง (Gold Medal)",
+          "detail": "Inventions Geneva · กรุงเจนีวา สวิตเซอร์แลนด์"
         },
         {
-          "title": "รางวัลนวัตกรรมนานาชาติ",
-          "detail": "Silicon Valley International Invention Festival · สหรัฐอเมริกา"
+          "title": "เหรียญทอง (Gold Medal)",
+          "detail": "Silicon Valley International Invention Festival (SVIIF) · แคลิฟอร์เนีย สหรัฐอเมริกา"
         }
       ],
       "name": "BETA LIFE",
@@ -988,6 +988,40 @@
       "explainerVideos": [
         "kK_RLlDw43g",
         "fdI1eN9Qozs"
+      ],
+      "awards": [
+        {
+          "title": "เหรียญทอง (Gold Medal)",
+          "detail": "EUROINVENT 2024"
+        },
+        {
+          "title": "เหรียญทอง (Gold Medal)",
+          "detail": "มหาวิทยาลัยเทคโนโลยี POLITEHNICA บูคาเรสต์"
+        },
+        {
+          "title": "รางวัลพิเศษ",
+          "detail": "สมาคมสิ่งประดิษฐ์โลก (WIIPA)"
+        },
+        {
+          "title": "รางวัลพิเศษ",
+          "detail": "มหาวิทยาลัย Constantin Brâncuși"
+        },
+        {
+          "title": "ใบประกาศเกียรติคุณ",
+          "detail": "ศูนย์วิจัยประเทศอิรัก (ICRD)"
+        },
+        {
+          "title": "ใบประกาศเกียรติคุณ",
+          "detail": "Healthy Vibe R&D Center"
+        },
+        {
+          "title": "เกียรติบัตรเชิดชูเกียรติ",
+          "detail": "ประเทศมอลโดวา"
+        },
+        {
+          "title": "เกียรติบัตรเชิดชูเกียรติ",
+          "detail": "มหาวิทยาลัย Politehnica แห่งทิมิโชอารา"
+        }
       ]
     },
     {
@@ -1323,8 +1357,16 @@
       },
       "awards": [
         {
-          "title": "รางวัลการันตีคุณภาพ",
-          "detail": "นวัตกรรมดูแลกระดูกและข้อ"
+          "title": "เหรียญทอง (Gold Medal)",
+          "detail": "เวทีประกวดนวัตกรรม ประเทศโรมาเนีย"
+        },
+        {
+          "title": "เหรียญเงิน (Silver Medal)",
+          "detail": "EUROINVENT"
+        },
+        {
+          "title": "รางวัลนวัตกรรมนานาชาติ",
+          "detail": "Silicon Valley · สหรัฐอเมริกา"
         }
       ],
       "name": "BETA CAL PRO PLUS",
@@ -1710,6 +1752,12 @@
         "เบต้าลีฟพลัส",
         "ลีฟพลัส",
         "Live Plus"
+      ],
+      "awards": [
+        {
+          "title": "เหรียญทอง (Gold Medal) นวัตกรรม FIR Livotox™",
+          "detail": "Japan Design, Idea and Invention Expo (JDIE 2025) · กรุงโตเกียว ญี่ปุ่น"
+        }
       ]
     },
     {

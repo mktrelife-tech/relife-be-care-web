@@ -441,5 +441,117 @@
   ],
   "scene": "a smiling Thai grandmother at her front door receiving a brown parcel box from a delivery courier, bright daylight",
   "boxNote": "Keep the box's real proportions (do not stretch it or make it deeper). REAL SIZE: the product box is small — about the size of a smartphone (roughly 12 cm wide, 8 cm tall, 2.5 cm deep). Scale it correctly relative to the people, hands, cups and table: it must look smaller than a person's head and similar in size to a phone, never oversized."
+ },
+ {
+  "slug": "memora-review",
+  "style": "oils",
+  "product": "memora",
+  "l1": "เม็มโมร่า",
+  "l2": "ดีไหม? ใครควรกิน",
+  "sub": "ส่วนผสม ข้อควรระวัง และวิธีเลือกให้คนในบ้าน",
+  "icons": [
+   "เห็ดหัวลิง",
+   "พรหมมิ",
+   "แปะก๊วย",
+   "ระวังยาละลายลิ่มเลือด"
+  ],
+  "scene": "a Thai grandmother doing a crossword puzzle at a sunny table while her adult daughter sits beside her smiling, a cup of tea and the product box on the table",
+  "boxNote": "Keep the box's real proportions exactly as in the attached image. REAL SIZE: the box is about the size of a smartphone (roughly 12 cm wide, 9 cm tall) — scale it correctly next to people, hands, cups and plates; never oversized."
+ },
+ {
+  "slug": "beta-life-balance-review",
+  "style": "oils",
+  "product": "beta-life-balance",
+  "l1": "เบต้าไลฟ์ บาลานซ์",
+  "l2": "ดีไหม? ใครควรดื่ม",
+  "sub": "อาหารสูตรครบถ้วนชนิดผง สำหรับคนกินได้น้อย",
+  "icons": [
+   "โปรตีนไข่ขาว",
+   "น้ำมัน MCT",
+   "ใยอาหาร",
+   "ชง 124 มล."
+  ],
+  "scene": "a Thai elderly man sitting by a window at home holding a small glass of creamy drink, his wife smiling next to him, the product box on a side table",
+  "boxNote": "Keep the box's real proportions exactly as in the attached image. REAL SIZE: the box is about the size of a smartphone (roughly 12 cm wide, 9 cm tall) — scale it correctly next to people, hands, cups and plates; never oversized."
+ },
+ {
+  "slug": "lab-balance-review",
+  "style": "oils",
+  "product": "lab-balance",
+  "l1": "แล็บ บาลานซ์",
+  "l2": "ดีไหม? ใครควรดื่ม",
+  "sub": "เครื่องดื่มเสริมโปรตีนและโภชนาการ",
+  "icons": [
+   "โปรตีนไข่ขาว",
+   "น้ำมันปลา",
+   "พาลาทิโนส",
+   "ชง 250 มล."
+  ],
+  "scene": "a Thai middle-aged woman in a bright living room pouring a creamy drink into a tall glass for her recovering elderly father sitting in an armchair, the product box on the coffee table",
+  "boxNote": "Keep the box's real proportions exactly as in the attached image. REAL SIZE: the box is about the size of a smartphone (roughly 12 cm wide, 9 cm tall) — scale it correctly next to people, hands, cups and plates; never oversized."
+ },
+ {
+  "slug": "beta-care-review",
+  "style": "oils",
+  "product": "beta-care",
+  "l1": "เบต้า แคร์",
+  "l2": "ดีไหม? ใครควรกิน",
+  "sub": "โพรไบโอติกส์ + พรีไบโอติก + ขมิ้นชัน",
+  "icons": [
+   "โพรไบโอติกส์",
+   "แก่นตะวัน",
+   "ขมิ้นชัน",
+   "แพ้ถั่วเหลืองระวัง"
+  ],
+  "scene": "a healthy Thai woman in her 40s eating a colourful breakfast bowl with yogurt and fruit at a sunlit kitchen counter, the product box beside a glass of water",
+  "boxNote": "Keep the box's real proportions exactly as in the attached image. REAL SIZE: the box is about the size of a smartphone (roughly 12 cm wide, 9 cm tall) — scale it correctly next to people, hands, cups and plates; never oversized."
+ },
+ {
+  "slug": "beta-care-cream-review",
+  "style": "oils",
+  "product": "beta-care-cream",
+  "l1": "เบต้า แคร์ ครีม",
+  "l2": "ดีไหม? ใครควรใช้",
+  "sub": "ครีมบำรุงผิวกายสำหรับผิวแห้ง หยาบกร้าน",
+  "icons": [
+   "ว่านหางจระเข้",
+   "เซราไมด์",
+   "ยูเรีย",
+   "ทาหลังอาบน้ำ"
+  ],
+  "scene": "a Thai woman in a bright bathroom gently applying lotion to her forearm after a shower, soft towel and green plants, the cream tube and box on the counter",
+  "boxNote": "Keep the real proportions of the attached packaging. REAL SIZE: the cream tube is small — about as long as a hand (roughly 15 cm) — and its box is about the size of a smartphone. Place them small on the bathroom counter in the foreground, clearly smaller than the folded towel and much smaller than the woman's forearm; never oversized."
+ },
+ {
+  "slug": "hopeful-awards",
+  "style": "kidney",
+  "product": "beta-life",
+  "l1": "สินค้า HOPEFUL",
+  "l2": "ได้รางวัลอะไรบ้าง?",
+  "sub": "รวมรางวัลนวัตกรรมระดับนานาชาติทุกตัว",
+  "icons": [
+   "เจนีวา",
+   "ซิลิคอนวัลเลย์",
+   "EUROINVENT",
+   "JDIE โตเกียว"
+  ],
+  "scene": "a bright exhibition hall booth with framed certificates and gold medals displayed on a white shelf, the product box standing among the medals, soft spotlight",
+  "boxNote": "Keep the box's real proportions exactly as in the attached image. REAL SIZE: the box is about the size of a smartphone (roughly 12 cm wide, 9 cm tall) — scale it correctly next to people, hands, cups and plates; never oversized."
+ },
+ {
+  "slug": "hopeful-check-authorized-agent",
+  "style": "kidney",
+  "product": "beta-oil",
+  "l1": "เช็กตัวแทน HOPEFUL",
+  "l2": "ก่อนโอนเงิน",
+  "sub": "4 ขั้นตอน รหัสตัวแทน บัตร บัญชี และกล่อง",
+  "icons": [
+   "ค้นรหัสตัวแทน",
+   "ดูบัตรตัวแทน",
+   "เช็กชื่อบัญชี",
+   "เช็กเลข อย."
+  ],
+  "scene": "a Thai man in his 50s at home checking a website on his smartphone while holding a plain ID card (no readable text), the product box on the table in front of him",
+  "boxNote": "Keep the box's real proportions exactly as in the attached image. REAL SIZE: the box is about the size of a smartphone (roughly 12 cm wide, 9 cm tall) — scale it correctly next to people, hands, cups and plates; never oversized."
  }
 ]

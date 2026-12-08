@@ -211,5 +211,81 @@
   "l2": "ดีไหม? ใครควรกิน",
   "color": "emerald green and teal",
   "scene": "presenter seated at the table holding a small clipboard checklist with three green tick marks (no readable text on it) in one hand and giving a friendly confident smile; the product box stands upright on the table in front of him with a few natural ingredient props; NO blister packs and NO loose capsules anywhere in the image; do NOT copy any icon or emblem from the style reference"
+ },
+ {
+  "slug": "memora-review",
+  "ref": "memora-when-to-take",
+  "products": [
+   "memora"
+  ],
+  "l1": "เม็มโมร่า",
+  "l2": "ดีไหม? ใครควรกิน",
+  "color": "magenta pink",
+  "scene": "presenter seated at the table holding a small clipboard checklist with three green tick marks (no readable text on it) in one hand and giving a friendly confident smile; the product box stands upright on the table in front of him with a few natural ingredient props; NO blister packs and NO loose capsules anywhere in the image; do NOT copy any icon or emblem from the style reference"
+ },
+ {
+  "slug": "beta-life-balance-review",
+  "ref": "beta-life-balance-how-to-drink",
+  "products": [
+   "beta-life-balance"
+  ],
+  "l1": "เบต้าไลฟ์ บาลานซ์",
+  "l2": "ดีไหม? ใครควรดื่ม",
+  "color": "warm brown",
+  "scene": "presenter seated at the table holding a small clipboard checklist with three green tick marks (no readable text on it) in one hand and giving a friendly confident smile; the product box stands upright on the table in front of him with a few natural ingredient props; a glass of creamy drink beside the box; NO blister packs and NO capsules anywhere in the image; do NOT copy any icon or emblem from the style reference"
+ },
+ {
+  "slug": "lab-balance-review",
+  "ref": "lab-balance-how-to-drink",
+  "products": [
+   "lab-balance"
+  ],
+  "l1": "แล็บ บาลานซ์",
+  "l2": "ดีไหม? ใครควรดื่ม",
+  "color": "green",
+  "scene": "presenter seated at the table holding a small clipboard checklist with three green tick marks (no readable text on it) in one hand and giving a friendly confident smile; the product box stands upright on the table in front of him with a few natural ingredient props; a glass of creamy drink beside the box; NO blister packs and NO capsules anywhere in the image; do NOT copy any icon or emblem from the style reference"
+ },
+ {
+  "slug": "beta-care-review",
+  "ref": "beta-care-when-to-take",
+  "products": [
+   "beta-care"
+  ],
+  "l1": "เบต้า แคร์",
+  "l2": "ดีไหม? ใครควรกิน",
+  "color": "sky blue and teal",
+  "scene": "presenter seated at the table holding a small clipboard checklist with three green tick marks (no readable text on it) in one hand and giving a friendly confident smile; the product box stands upright on the table in front of him with a few natural ingredient props; NO blister packs and NO loose capsules anywhere in the image; do NOT copy any icon or emblem from the style reference"
+ },
+ {
+  "slug": "beta-care-cream-review",
+  "ref": "beta-care-cream-how-to-use",
+  "products": [
+   "beta-care-cream"
+  ],
+  "l1": "เบต้า แคร์ ครีม",
+  "l2": "ดีไหม? ใครควรใช้",
+  "color": "teal",
+  "scene": "presenter holding the cream tube in one hand and a small clipboard checklist with three green tick marks (no readable text) in the other, friendly smile; the cream box and tube stand on the table with aloe vera and shea butter props; NO capsules or blister packs; do NOT copy any icon or emblem from the style reference"
+ },
+ {
+  "slug": "hopeful-awards",
+  "ref": "beta-life-when-to-take",
+  "products": [
+   "beta-life",
+   "beta-oil"
+  ],
+  "l1": "สินค้า HOPEFUL",
+  "l2": "ได้รางวัลอะไรบ้าง?",
+  "color": "gold and deep red",
+  "scene": "presenter proudly holding up a framed gold-bordered certificate (no readable text) with one hand; on the table two shiny gold medals on ribbons lie beside the two product boxes; festive golden light; NO blister packs or capsules; do NOT copy any icon or emblem from the style reference"
+ },
+ {
+  "slug": "hopeful-check-authorized-agent",
+  "ref": "hopeful-supplement-schedule",
+  "products": [],
+  "l1": "เช็กตัวแทน HOPEFUL",
+  "l2": "ก่อนโอนเงิน",
+  "color": "navy blue and green",
+  "scene": "presenter holding a smartphone in one hand and a plain ID-style agent card (no readable text) in the other, looking at the camera with a reassuring smile; a round green check-mark shield badge floats near the headline; the row of HOPEFUL product boxes on the table exactly as in the style reference; NO blister packs or capsules"
  }
 ]

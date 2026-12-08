@@ -12,7 +12,9 @@ const OUT = path.join(ROOT, ".covers-work/team2");
 fs.mkdirSync(OUT, { recursive: true });
 const cfg = fs.readFileSync(path.join(process.env.USERPROFILE, ".codex/config.toml"), "utf8");
 const appDir = (cfg.match(/(C:\\\\Program Files\\\\WindowsApps\\\\OpenAI\.Codex_[^\\]+)/) || [])[1];
-const CODEX_EXE = process.env.CODEX_EXE || (appDir ? appDir.replace(/\\\\/g, "/") + "/app/resources/codex.exe" : "");
+const NPM_CODEX = path.join(process.env.APPDATA || "", "npm/node_modules/@openai/codex/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe"); /* Codex CLI จาก npm (ใช้แทนแอป Store ที่ถูกลบ) */
+const APP_CODEX = appDir ? appDir.replace(/\\\\/g, "/") + "/app/resources/codex.exe" : "";
+const CODEX_EXE = process.env.CODEX_EXE || [APP_CODEX, NPM_CODEX].find((f) => f && fs.existsSync(f)) || "";
 if (!CODEX_EXE || !fs.existsSync(CODEX_EXE)) { console.error("ไม่พบ codex.exe — ตั้ง CODEX_EXE เอง"); process.exit(1); }
 const specs = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/covers/covers-team.json"), "utf8"));
 const only = process.argv.slice(2);
