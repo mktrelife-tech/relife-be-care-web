@@ -488,7 +488,7 @@ for (const a of ARTICLES) {
         publisher: { "@id": DOMAIN + "/#org" },
         mainEntityOfPage: blogUrl(a),
         articleSection: a.category,
-        about: prod ? { "@type": "Product", name: prod.name, url: productUrl(prod) } : undefined
+        about: prod ? { "@type": "Thing", name: prod.name, url: productUrl(prod) } : undefined
       },
       {
         "@type": "BreadcrumbList",
