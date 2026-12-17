@@ -1525,7 +1525,7 @@
       "layout": "salepage",
       "sectionImages": {
         "hero": "assets/img/salepage/beta-liv-pro-plus-01.jpg",
-        "risk": "assets/img/salepage/beta-liv-pro-plus-02.jpg",
+        "risk": "assets/img/salepage/beta-liv-pro-plus-02.jpg?v=2",
         "highlights": "assets/img/salepage/beta-liv-pro-plus-03.jpg",
         "ingredients": "assets/img/salepage/beta-liv-pro-plus-05.jpg",
         "awards": "assets/img/salepage/beta-liv-pro-plus-06.jpg",
