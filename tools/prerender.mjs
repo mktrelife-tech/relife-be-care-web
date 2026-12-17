@@ -217,10 +217,10 @@ function productBody(p) {
 
   if (packs.length) {
     const one = packs[0].price / (packs[0].qty || 1);
-    parts.push(`<h2>ราคา ${esc(p.name)} และโปรโมชั่น</h2><p>${esc(priceSentence(p))}</p><table><thead><tr><th>แพ็ก</th><th>ราคา</th><th>เฉลี่ยต่อ${u}</th></tr></thead><tbody>` +
+    parts.push(`<h2>ราคา ${esc(p.name)} และโปรโมชั่น</h2><p>${esc(priceSentence(p))}</p><table><thead><tr><th>แพ็ก</th><th>ราคา</th><th>ประหยัด</th></tr></thead><tbody>` +
       li(packs, (k) => {
         const save = Math.round(one * k.qty - k.price);
-        return `<tr><td>${k.qty} ${u}</td><td>${baht(k.price)} บาท</td><td>${baht(Math.round(k.price / k.qty))} บาท${save > 0 ? ` (ประหยัด ${baht(save)} บาท)` : ""}</td></tr>`;
+        return `<tr><td>${k.qty} ${u}</td><td>${baht(k.price)} บาท</td><td>${save > 0 ? `${baht(save)} บาท` : "—"}</td></tr>`;
       }) + `</tbody></table>`);
     if (shopFacts.length) parts.push(`<p>${esc(shopFacts.join(" · "))}</p>`);
   }

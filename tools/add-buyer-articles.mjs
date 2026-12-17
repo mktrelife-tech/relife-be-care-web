@@ -36,21 +36,22 @@ const art = (o) => ({
 });
 const list = [];
 
-/* ตารางราคา: ทุกแพ็กของสินค้า + ราคาเฉลี่ยต่อกล่อง */
-const packRow = (s) => `| ${L(s)} | ${P[s].packs.map((k) => `${k.qty} ${UNIT(s)} ${baht(k.price)}`).join(" · ")} |`;
-const perBoxTable = (s) => [
-  `| แพ็ก | ราคา (บาท) | เฉลี่ยต่อ${UNIT(s)} | ประหยัดกว่าซื้อทีละ${UNIT(s)} |`, "|---|---|---|---|",
-  ...P[s].packs.map((k) => `| ${k.qty} ${UNIT(s)} | ${baht(k.price)} | ${baht(per(k))} | ${k.qty === 1 ? "—" : baht(P[s].packs[0].price * k.qty - k.price) + " บาท"} |`)
+/* ตารางราคา: ทุกแพ็กของสินค้า + ส่วนที่ประหยัด (ห้ามแสดงราคาเฉลี่ยต่อกล่อง/ซอง/หลอด — ผิดกฎ) */
+const PACK_UNIT = (s) => (/ครีม/.test(P[s].unit) ? "หลอด" : "กล่อง");
+const packRow = (s) => `| ${L(s)} | ${P[s].packs.map((k) => `${k.qty} ${PACK_UNIT(s)} ${baht(k.price)}`).join(" · ")} |`;
+const packTable = (s) => [
+  `| แพ็ก | ราคา (บาท) | ประหยัดกว่าซื้อทีละ${PACK_UNIT(s)} |`, "|---|---|---|",
+  ...P[s].packs.map((k) => `| ${k.qty} ${PACK_UNIT(s)} | ${baht(k.price)} | ${k.qty === 1 ? "—" : baht(P[s].packs[0].price * k.qty - k.price) + " บาท"} |`)
 ].join("\n");
 
 /* ---------- 1) ราคาทุกตัว ---------- */
 list.push(art({
   slug: "hopeful-price-list",
   title: "ราคาอาหารเสริม HOPEFUL ทุกตัว ปี 2026 (BETA OIL, BETA LIFE, LAB FARM และอื่นๆ) ทุกแพ็ก",
-  excerpt: "สรุปราคาสินค้า HOPEFUL ครบ 12 ตัว ทุกแพ็กในตารางเดียว ตั้งแต่ 1 กล่องจนถึงแพ็กใหญ่ พร้อมราคาเฉลี่ยต่อกล่อง ส่งฟรี เก็บเงินปลายทางได้",
+  excerpt: "สรุปราคาสินค้า HOPEFUL ครบ 12 ตัว ทุกแพ็กในตารางเดียว ตั้งแต่ 1 กล่องจนถึงแพ็กใหญ่ ส่งฟรี เก็บเงินปลายทางได้",
   cover: "assets/img/products/beta-oil-pack24.jpg?v=2",
   body: `
-ราคาสินค้า HOPEFUL ตัวหลักอยู่ที่ **กล่องละ 690 บาท** (BETA OIL, BETA X PLUS, BETA LIFE, BETA HERB, BETA CAL PRO PLUS, BETA LIV PRO PLUS, MEMORA) ส่วน **LAB FARM และ BETA CARE กล่องละ 890 บาท** เครื่องดื่มชนิดผง **BETA LIFE BALANCE และ LAB BALANCE กล่องละ 1,490 บาท** และ **BETA CARE CREAM หลอดละ 690 บาท** ซื้อเป็นแพ็กจะถูกลงต่อกล่อง ทุกแพ็กส่งฟรีทั่วไทยและเก็บเงินปลายทางได้
+ราคาสินค้า HOPEFUL ตัวหลักอยู่ที่ **กล่องละ 690 บาท** (BETA OIL, BETA X PLUS, BETA LIFE, BETA HERB, BETA CAL PRO PLUS, BETA LIV PRO PLUS, MEMORA) ส่วน **LAB FARM และ BETA CARE กล่องละ 890 บาท** เครื่องดื่มชนิดผง **BETA LIFE BALANCE และ LAB BALANCE กล่องละ 1,490 บาท** และ **BETA CARE CREAM หลอดละ 690 บาท** ซื้อเป็นแพ็กได้ส่วนลดเพิ่ม ทุกแพ็กส่งฟรีทั่วไทยและเก็บเงินปลายทางได้
 
 ${PRICE_NOTE}
 
@@ -60,15 +61,6 @@ ${PRICE_NOTE}
 |---|---|
 ${PS.map((p) => packRow(p.slug)).join("\n")}
 
-## ราคาเฉลี่ยต่อกล่องเมื่อซื้อแพ็กใหญ่
-
-| กลุ่มสินค้า | 1 กล่อง | แพ็กใหญ่สุด | เฉลี่ยต่อกล่อง (แพ็กใหญ่สุด) |
-|---|---|---|---|
-| กลุ่มกล่องละ 690 (BETA OIL ฯลฯ) | 690 | ${P["beta-oil"].packs.at(-1).qty} กล่อง ${baht(P["beta-oil"].packs.at(-1).price)} | ${baht(per(P["beta-oil"].packs.at(-1)))} |
-| LAB FARM · BETA CARE | 890 | ${P["lab-farm"].packs.at(-1).qty} กล่อง ${baht(P["lab-farm"].packs.at(-1).price)} | ${baht(per(P["lab-farm"].packs.at(-1)))} |
-| BETA LIFE BALANCE · LAB BALANCE | 1,490 | ${P["lab-balance"].packs.at(-1).qty} กล่อง ${baht(P["lab-balance"].packs.at(-1).price)} | ${baht(per(P["lab-balance"].packs.at(-1)))} |
-| BETA CARE CREAM | 690 | ${P["beta-care-cream"].packs.at(-1).qty} หลอด ${baht(P["beta-care-cream"].packs.at(-1).price)} | ${baht(per(P["beta-care-cream"].packs.at(-1)))} |
-
 ## ทำไมราคาแต่ละร้านไม่เท่ากัน
 
 แบรนด์ HOPEFUL กำหนดราคาแพ็กมาตรฐานให้ตัวแทน ถ้าเจอร้านที่ขายถูกกว่าราคานี้มาก ควรเช็กให้ดีว่าเป็นตัวแทนจริงหรือไม่ และสินค้ามีเลข อย. ตรงกับที่แบรนด์จดไว้ อ่านวิธีเช็กได้ที่ [ซื้อ HOPEFUL ของแท้ที่ไหน](blog/hopeful-where-to-buy-genuine.html)
@@ -77,7 +69,7 @@ ${PS.map((p) => packRow(p.slug)).join("\n")}
 
 ### ราคา BETA OIL 1 กล่องเท่าไหร่
 
-${baht(P["beta-oil"].packs[0].price)} บาท มี 10 แคปซูล แพ็ก 4 กล่อง ${baht(P["beta-oil"].packs[1].price)} บาท (เฉลี่ยกล่องละ ${baht(per(P["beta-oil"].packs[1]))} บาท)
+${baht(P["beta-oil"].packs[0].price)} บาท มี 10 แคปซูล แพ็ก 4 กล่อง ${baht(P["beta-oil"].packs[1].price)} บาท
 
 ### ราคา LAB FARM เท่าไหร่
 
@@ -89,7 +81,7 @@ ${baht(P["beta-oil"].packs[0].price)} บาท มี 10 แคปซูล แ
 
 ### ซื้อแพ็กไหนคุ้มที่สุด
 
-ขึ้นกับว่าจะกินต่อเนื่องนานแค่ไหน อ่านการคำนวณได้ที่ [ซื้อ HOPEFUL แพ็กไหนคุ้ม](blog/hopeful-which-pack.html)
+ขึ้นกับว่าจะกินต่อเนื่องนานแค่ไหน ดูส่วนลดของแต่ละแพ็กได้ที่ [ซื้อ HOPEFUL แพ็กไหนคุ้ม](blog/hopeful-which-pack.html)
 
 ${LINE}
 
@@ -100,29 +92,29 @@ ${NOTE}
 /* ---------- 2) แพ็กไหนคุ้ม ---------- */
 list.push(art({
   slug: "hopeful-which-pack",
-  title: "ซื้อ HOPEFUL แพ็กไหนคุ้ม? เทียบราคาต่อกล่อง 1, 4, 8, 15, 24 กล่อง",
-  excerpt: "คำนวณราคาเฉลี่ยต่อกล่องและส่วนที่ประหยัดได้ของทุกแพ็ก พร้อมวิธีเลือกแพ็กให้พอดีกับระยะเวลาที่จะกินต่อเนื่อง",
+  title: "ซื้อ HOPEFUL แพ็กไหนคุ้ม? ดูราคาและส่วนลดทุกแพ็ก",
+  excerpt: "รวมราคาและส่วนที่ประหยัดได้ของทุกแพ็ก พร้อมวิธีเลือกแพ็กให้พอดีกับระยะเวลาที่จะกินต่อเนื่อง",
   cover: "assets/img/products/beta-life-pack8.jpg?v=2",
   body: `
-แพ็กที่คุ้มต่อกล่องที่สุดคือแพ็กใหญ่สุด (เฉลี่ยกล่องละ ${baht(per(P["beta-oil"].packs.at(-1)))} บาท จากปกติ 690 บาท) แต่แพ็กที่ **คนส่วนใหญ่เลือกคือ 4 กล่อง ${baht(P["beta-oil"].packs[1].price)} บาท** เพราะได้ราคาต่อกล่องลดลงชัดเจน (เหลือ ${baht(per(P["beta-oil"].packs[1]))} บาท) โดยไม่ต้องจ่ายก้อนใหญ่ หลักง่ายๆ คือเลือกแพ็กให้พอดีกับระยะเวลาที่ตั้งใจจะกินต่อเนื่อง
+แพ็กที่ประหยัดได้มากที่สุดคือแพ็กใหญ่สุด (${P["beta-oil"].packs.at(-1).qty} กล่อง ${baht(P["beta-oil"].packs.at(-1).price)} บาท ประหยัด ${baht(P["beta-oil"].packs[0].price * P["beta-oil"].packs.at(-1).qty - P["beta-oil"].packs.at(-1).price)} บาท) แต่แพ็กที่ **คนส่วนใหญ่เลือกคือ 4 กล่อง ${baht(P["beta-oil"].packs[1].price)} บาท** เพราะประหยัดไป ${baht(P["beta-oil"].packs[0].price * 4 - P["beta-oil"].packs[1].price)} บาท โดยไม่ต้องจ่ายก้อนใหญ่ หลักง่ายๆ คือเลือกแพ็กให้พอดีกับระยะเวลาที่ตั้งใจจะกินต่อเนื่อง
 
 ${PRICE_NOTE}
 
 ## กลุ่มกล่องละ 690 บาท (BETA OIL, BETA X PLUS, BETA LIFE, BETA HERB, BETA CAL PRO PLUS, BETA LIV PRO PLUS, MEMORA)
 
-${perBoxTable("beta-oil")}
+${packTable("beta-oil")}
 
 ## LAB FARM และ BETA CARE (กล่องละ 890 บาท)
 
-${perBoxTable("lab-farm")}
+${packTable("lab-farm")}
 
 ## BETA LIFE BALANCE และ LAB BALANCE (กล่องละ 1,490 บาท)
 
-${perBoxTable("lab-balance")}
+${packTable("lab-balance")}
 
 ## BETA CARE CREAM (หลอดละ 690 บาท)
 
-${perBoxTable("beta-care-cream")}
+${packTable("beta-care-cream")}
 
 ## เลือกแพ็กยังไงให้พอดี
 
@@ -435,7 +427,7 @@ list.push(vs({
   more: `## เลือกตัวไหนดี
 
 - **อยากได้เบต้ากลูแคนปริมาณสูงและสารสกัดหลากหลาย** → LAB FARM
-- **ทำงานหนัก พักผ่อนน้อย และอยากได้ราคาต่อกล่องที่ต่ำกว่า** → BETA X PLUS
+- **ทำงานหนัก พักผ่อนน้อย และอยากได้ตัวที่ราคาเริ่มต้นต่ำกว่า** → BETA X PLUS
 - **ผู้ป่วยโรคไต** → BETA X PLUS ระบุว่าไม่ควรรับประทาน ส่วน LAB FARM ผู้ป่วยฟอกไตควรปรึกษาแพทย์ก่อน
 - **ผู้มีความดันสูง** → LAB FARM มีโสม ควรระวัง
 
@@ -450,7 +442,7 @@ LAB FARM กินวันละ 1 แคปซูลพร้อมอาห�
 
 ### ตัวไหนคุ้มกว่า
 
-BETA X PLUS ราคาต่อกล่องต่ำกว่า แต่ LAB FARM มีเบต้ากลูแคนต่อแคปซูลมากกว่า และกินวันละ 1 แคปซูลจึงใช้ได้นานกว่าต่อกล่อง`
+BETA X PLUS กล่องละ 690 บาท ส่วน LAB FARM กล่องละ 890 บาท แต่ LAB FARM มีเบต้ากลูแคนมากกว่าในแต่ละแคปซูล และกินวันละ 1 แคปซูล`
 }));
 
 list.push(vs({

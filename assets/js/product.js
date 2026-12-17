@@ -61,13 +61,11 @@ document.addEventListener("site:ready", function (e) {
   var onePrice = packList[0].price;  /* ราคา 1 กล่อง ใช้คำนวณส่วนลด */
   var pu = p.packUnit || "กล่อง";
   var packsHtml = '<div class="packs" id="packs">' + packList.map(function (pk, i) {
-    var per = Math.round(pk.price / pk.qty);
     var single = onePrice * pk.qty;
     var save = single - pk.price;
     return '<button type="button" class="pack' + (i === 0 ? " is-on" : "") + '" data-pack="' + pk.qty + '" data-price="' + pk.price + '">' +
       (pk.image ? '<img class="pack__img" src="' + A.esc(A.url(pk.image.replace(/^\//, ""))) + '" alt="">' : '<span class="pack__img"></span>') +
       '<span><span class="pack__name">' + (pk.qty > 1 ? "แพ็ก " + pk.qty + " " + pu : "1 " + pu) + "</span>" +
-        '<span class="pack__per">เฉลี่ย ฿' + A.baht(per) + " / " + pu + "</span>" +
         (save > 0 ? '<span class="pack__save">ประหยัด ฿' + A.baht(save) + "</span>" : "") + "</span>" +
       '<span class="pack__price">' + (save > 0 ? "<small>฿" + A.baht(single) + "</small>" : "") + "฿" + A.baht(pk.price) + "</span>" +
       '<span class="pack__radio"></span></button>';
